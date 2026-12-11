@@ -1,0 +1,50 @@
+{
+  "embeddingModel": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "documents": [
+    {
+      "documentId": "ai-for-everyone",
+      "title": "Trí tuệ nhân tạo cho mọi người (AI for Everyone)",
+      "source": "AI_for_everyone_1796024393188.pdf",
+      "course": "Trí tuệ nhân tạo",
+      "author": "Prof Happy + AI",
+      "year": "2025",
+      "pageCount": 33
+    },
+    {
+      "documentId": "machine-learning-co-ban",
+      "title": "Machine Learning cơ bản",
+      "source": "Machine_Learning_co_ban_1796024393188.pdf",
+      "course": "Machine Learning",
+      "author": "Vũ Hữu Tiệp",
+      "year": "2016–2020",
+      "pageCount": 422
+    }
+  ],
+  "totalPages": 455,
+  "strategies": [
+    {
+      "strategy": "fixed",
+      "chunkCount": 1416,
+      "averageWords": 119.0,
+      "averageCharacters": 587.4,
+      "overlapWords": 19,
+      "targetCharacters": 680,
+      "overlapCharacters": 110
+    },
+    {
+      "strategy": "recursive",
+      "chunkCount": 1792,
+      "averageWords": 94.2,
+      "averageCharacters": 461.8,
+      "overlapWords": 19,
+      "targetCharacters": 720,
+      "overlapCharacters": 110
+    }
+  ],
+  "cleaning": [
+    "dehyphenate words split at line endings",
+    "collapse excess spaces and blank lines",
+    "retain one record per physical PDF page"
+  ],
+  "createdBy": "backend/ingest.py"
+}

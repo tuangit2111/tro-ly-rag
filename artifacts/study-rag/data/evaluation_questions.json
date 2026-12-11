@@ -1,0 +1,134 @@
+[
+  {
+    "id": "kw-01",
+    "queryType": "keyword",
+    "question": "Machine Learning cơ bản mô tả nhiệm vụ, kinh nghiệm và phép đánh giá như thế nào?",
+    "groundTruth": [
+      {"source": "Machine_Learning_co_ban_1796024393188.pdf", "documentTitle": "Machine Learning cơ bản", "course": "Machine Learning", "page": 80, "section": "5.1. Nhiệm vụ, kinh nghiệm, phép đánh giá"}
+    ]
+  },
+  {
+    "id": "kw-02",
+    "queryType": "keyword",
+    "question": "Những bài toán cơ bản nào thường được giải quyết bằng machine learning?",
+    "groundTruth": [
+      {"source": "Machine_Learning_co_ban_1796024393188.pdf", "documentTitle": "Machine Learning cơ bản", "course": "Machine Learning", "page": 82, "section": "5.3. Các bài toán cơ bản trong machine learning"}
+    ]
+  },
+  {
+    "id": "kw-03",
+    "queryType": "keyword",
+    "question": "Machine Learning phân nhóm thuật toán thành những nhóm nào?",
+    "groundTruth": [
+      {"source": "Machine_Learning_co_ban_1796024393188.pdf", "documentTitle": "Machine Learning cơ bản", "course": "Machine Learning", "page": 84, "section": "5.4. Phân nhóm các thuật toán machine learning"},
+      {"source": "Machine_Learning_co_ban_1796024393188.pdf", "documentTitle": "Machine Learning cơ bản", "course": "Machine Learning", "page": 85, "section": "5.4. Phân nhóm các thuật toán machine learning"}
+    ]
+  },
+  {
+    "id": "kw-04",
+    "queryType": "keyword",
+    "question": "Gradient descent với momentum cập nhật nghiệm ra sao?",
+    "groundTruth": [
+      {"source": "Machine_Learning_co_ban_1796024393188.pdf", "documentTitle": "Machine Learning cơ bản", "course": "Machine Learning", "page": 167, "section": "12.4. Gradient descent với momentum"},
+      {"source": "Machine_Learning_co_ban_1796024393188.pdf", "documentTitle": "Machine Learning cơ bản", "course": "Machine Learning", "page": 168, "section": "12.4. Gradient descent với momentum"}
+    ]
+  },
+  {
+    "id": "kw-05",
+    "queryType": "keyword",
+    "question": "Học máy (Machine Learning) là gì theo tài liệu AI for Everyone?",
+    "groundTruth": [
+      {"source": "AI_for_everyone_1796024393188.pdf", "documentTitle": "Trí tuệ nhân tạo cho mọi người (AI for Everyone)", "course": "Trí tuệ nhân tạo", "page": 10, "section": "3.1. Học máy (Machine Learning) là gì?"}
+    ]
+  },
+  {
+    "id": "sem-01",
+    "queryType": "semantic",
+    "question": "Một mô hình khớp rất tốt với dữ liệu đã học nhưng dự đoán kém trên dữ liệu mới đang gặp vấn đề gì?",
+    "groundTruth": [
+      {"source": "Machine_Learning_co_ban_1796024393188.pdf", "documentTitle": "Machine Learning cơ bản", "course": "Machine Learning", "page": 108, "section": "Chương 8. Quá khớp"},
+      {"source": "Machine_Learning_co_ban_1796024393188.pdf", "documentTitle": "Machine Learning cơ bản", "course": "Machine Learning", "page": 111, "section": "8.2. Xác thực"}
+    ]
+  },
+  {
+    "id": "sem-02",
+    "queryType": "semantic",
+    "question": "Tôi không có nhãn đúng cho từng mẫu nhưng muốn tìm các điểm dữ liệu tự nhiên tụ thành nhóm; nên dùng hướng học nào?",
+    "groundTruth": [
+      {"source": "Machine_Learning_co_ban_1796024393188.pdf", "documentTitle": "Machine Learning cơ bản", "course": "Machine Learning", "page": 84, "section": "5.4. Phân nhóm các thuật toán machine learning"},
+      {"source": "Machine_Learning_co_ban_1796024393188.pdf", "documentTitle": "Machine Learning cơ bản", "course": "Machine Learning", "page": 85, "section": "5.4. Phân nhóm các thuật toán machine learning"}
+    ]
+  },
+  {
+    "id": "sem-03",
+    "queryType": "semantic",
+    "question": "Thuật toán nào gán nhãn cho điểm mới dựa trên các điểm đã biết ở gần nó nhất?",
+    "groundTruth": [
+      {"source": "Machine_Learning_co_ban_1796024393188.pdf", "documentTitle": "Machine Learning cơ bản", "course": "Machine Learning", "page": 118, "section": "9.1. K lân cận"}
+    ]
+  },
+  {
+    "id": "sem-04",
+    "queryType": "semantic",
+    "question": "Máy tính học ra quy luật từ dữ liệu thay vì được viết sẵn từng quy tắc được gọi là gì?",
+    "groundTruth": [
+      {"source": "AI_for_everyone_1796024393188.pdf", "documentTitle": "Trí tuệ nhân tạo cho mọi người (AI for Everyone)", "course": "Trí tuệ nhân tạo", "page": 10, "section": "3.1. Học máy (Machine Learning) là gì?"}
+    ]
+  },
+  {
+    "id": "sem-05",
+    "queryType": "semantic",
+    "question": "Vì sao dữ liệu huấn luyện thiếu cân bằng có thể khiến hệ thống AI đưa ra quyết định thiếu công bằng?",
+    "groundTruth": [
+      {"source": "AI_for_everyone_1796024393188.pdf", "documentTitle": "Trí tuệ nhân tạo cho mọi người (AI for Everyone)", "course": "Trí tuệ nhân tạo", "page": 26, "section": "14.2. AI có thể thiên vị không?"}
+    ]
+  },
+  {
+    "id": "syn-01",
+    "queryType": "synthesis",
+    "question": "So sánh AI, Machine Learning và Deep Learning, đồng thời nêu mối quan hệ bao hàm giữa chúng.",
+    "groundTruth": [
+      {"source": "AI_for_everyone_1796024393188.pdf", "documentTitle": "Trí tuệ nhân tạo cho mọi người (AI for Everyone)", "course": "Trí tuệ nhân tạo", "page": 7, "section": "CHƯƠNG 1: TRÍ TUỆ NHÂN TẠO LÀ GÌ"},
+      {"source": "AI_for_everyone_1796024393188.pdf", "documentTitle": "Trí tuệ nhân tạo cho mọi người (AI for Everyone)", "course": "Trí tuệ nhân tạo", "page": 10, "section": "3.2. Học sâu (Deep Learning) có gì đặc biệt?"},
+      {"source": "AI_for_everyone_1796024393188.pdf", "documentTitle": "Trí tuệ nhân tạo cho mọi người (AI for Everyone)", "course": "Trí tuệ nhân tạo", "page": 29, "section": "1.1. Các thuật ngữ phổ biến"}
+    ]
+  },
+  {
+    "id": "syn-02",
+    "queryType": "synthesis",
+    "question": "Mô tả các bước AI học từ dữ liệu và giải thích chất lượng hoặc thiên lệch dữ liệu ảnh hưởng đến kết quả như thế nào.",
+    "groundTruth": [
+      {"source": "AI_for_everyone_1796024393188.pdf", "documentTitle": "Trí tuệ nhân tạo cho mọi người (AI for Everyone)", "course": "Trí tuệ nhân tạo", "page": 19, "section": "9.2. AI học từ dữ liệu như thế nào?"},
+      {"source": "AI_for_everyone_1796024393188.pdf", "documentTitle": "Trí tuệ nhân tạo cho mọi người (AI for Everyone)", "course": "Trí tuệ nhân tạo", "page": 26, "section": "14.2. AI có thể thiên vị không?"}
+    ]
+  },
+  {
+    "id": "syn-03",
+    "queryType": "synthesis",
+    "question": "Phân biệt học có giám sát, không giám sát và tăng cường theo tín hiệu học, nhãn và ví dụ.",
+    "groundTruth": [
+      {"source": "AI_for_everyone_1796024393188.pdf", "documentTitle": "Trí tuệ nhân tạo cho mọi người (AI for Everyone)", "course": "Trí tuệ nhân tạo", "page": 10, "section": "3.1. Học máy (Machine Learning) là gì?"},
+      {"source": "AI_for_everyone_1796024393188.pdf", "documentTitle": "Trí tuệ nhân tạo cho mọi người (AI for Everyone)", "course": "Trí tuệ nhân tạo", "page": 20, "section": "10.1. Học có giám sát và không giám sát"}
+    ]
+  },
+  {
+    "id": "syn-04",
+    "queryType": "synthesis",
+    "question": "So sánh K-nearest neighbor và K-means về mục tiêu, cách dùng nhãn và kết quả tạo ra.",
+    "groundTruth": [
+      {"source": "Machine_Learning_co_ban_1796024393188.pdf", "documentTitle": "Machine Learning cơ bản", "course": "Machine Learning", "page": 118, "section": "Chương 9. K lân cận"},
+      {"source": "Machine_Learning_co_ban_1796024393188.pdf", "documentTitle": "Machine Learning cơ bản", "course": "Machine Learning", "page": 128, "section": "Chương 10. Phân cụm K-means"},
+      {"source": "Machine_Learning_co_ban_1796024393188.pdf", "documentTitle": "Machine Learning cơ bản", "course": "Machine Learning", "page": 129, "section": "10.2. Phân tích toán học"}
+    ]
+  },
+  {
+    "id": "syn-05",
+    "queryType": "synthesis",
+    "question": "Giải thích cách nhận biết overfitting và vai trò của xác thực chéo cùng các biện pháp kiểm soát.",
+    "groundTruth": [
+      {"source": "Machine_Learning_co_ban_1796024393188.pdf", "documentTitle": "Machine Learning cơ bản", "course": "Machine Learning", "page": 108, "section": "Chương 8. Quá khớp"},
+      {"source": "Machine_Learning_co_ban_1796024393188.pdf", "documentTitle": "Machine Learning cơ bản", "course": "Machine Learning", "page": 111, "section": "8.2. Xác thực"},
+      {"source": "Machine_Learning_co_ban_1796024393188.pdf", "documentTitle": "Machine Learning cơ bản", "course": "Machine Learning", "page": 113, "section": "8.3. Cơ chế kiểm soát"}
+    ]
+  }
+]

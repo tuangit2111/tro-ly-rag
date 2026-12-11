@@ -1,0 +1,340 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: rag
+    description: Study-material retrieval and grounded answers
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /rag/stats:
+    get:
+      operationId: getRagStats
+      tags: [rag]
+      summary: Get corpus and chunking statistics
+      responses:
+        "200":
+          description: Corpus metadata and processing statistics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RagStatsResponse"
+        "503":
+          description: Retrieval engine is not ready
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /rag/query:
+    post:
+      operationId: queryRag
+      tags: [rag]
+      summary: Retrieve supporting passages and generate a grounded answer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RagQueryInput"
+      responses:
+        "200":
+          description: Grounded answer with retrieved passages and citations
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RagQueryResponse"
+        "400":
+          description: Invalid query input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "503":
+          description: Retrieval or answer-generation service is unavailable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /rag/evaluation:
+    get:
+      operationId: getRagEvaluation
+      tags: [rag]
+      summary: Compare retrieval metrics across chunking strategies
+      responses:
+        "200":
+          description: Evaluation questions and retrieval metrics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RagEvaluationResponse"
+        "503":
+          description: Retrieval engine is not ready
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required: [error]
+    RagDocument:
+      type: object
+      properties:
+        documentId:
+          type: string
+        title:
+          type: string
+        source:
+          type: string
+        course:
+          type: string
+        author:
+          type: string
+        year:
+          type: string
+        pageCount:
+          type: integer
+      required: [documentId, title, source, course, author, year, pageCount]
+    RagStatsResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [ready, loading]
+        embeddingModel:
+          type: string
+        documents:
+          type: array
+          items:
+            $ref: "#/components/schemas/RagDocument"
+        totalPages:
+          type: integer
+        strategies:
+          type: array
+          items:
+            $ref: "#/components/schemas/RagStrategyStats"
+      required: [status, embeddingModel, documents, totalPages, strategies]
+    RagStrategyStats:
+      type: object
+      properties:
+        strategy:
+          type: string
+          enum: [fixed, recursive]
+        chunkCount:
+          type: integer
+        averageWords:
+          type: number
+        overlapWords:
+          type: integer
+      required: [strategy, chunkCount, averageWords, overlapWords]
+    RagQueryInput:
+      type: object
+      properties:
+        question:
+          type: string
+          minLength: 3
+          maxLength: 2000
+        strategy:
+          type: string
+          enum: [fixed, recursive]
+        retrievalMode:
+          type: string
+          enum: [hybrid, semantic]
+        topK:
+          type: integer
+          minimum: 1
+          maximum: 5
+      required: [question, strategy, retrievalMode, topK]
+    RagChunk:
+      type: object
+      properties:
+        chunkId:
+          type: integer
+        text:
+          type: string
+        source:
+          type: string
+        documentTitle:
+          type: string
+        course:
+          type: string
+        page:
+          type: integer
+        section:
+          type: string
+        score:
+          type: number
+        semanticRank:
+          type: ["integer", "null"]
+        keywordRank:
+          type: ["integer", "null"]
+      required:
+        - chunkId
+        - text
+        - source
+        - documentTitle
+        - course
+        - page
+        - section
+        - score
+        - semanticRank
+        - keywordRank
+    RagCitation:
+      type: object
+      properties:
+        source:
+          type: string
+        documentTitle:
+          type: string
+        course:
+          type: string
+        page:
+          type: integer
+        section:
+          type: string
+        chunkId:
+          type: integer
+      required: [source, documentTitle, course, page, section, chunkId]
+    RagQueryResponse:
+      type: object
+      properties:
+        answer:
+          type: string
+        citations:
+          type: array
+          items:
+            $ref: "#/components/schemas/RagCitation"
+        retrievedChunks:
+          type: array
+          items:
+            $ref: "#/components/schemas/RagChunk"
+        retrievalMode:
+          type: string
+          enum: [hybrid, semantic]
+        strategy:
+          type: string
+          enum: [fixed, recursive]
+        queryTimeMs:
+          type: number
+        contextWords:
+          type: integer
+        refused:
+          type: boolean
+        model:
+          type: string
+      required:
+        - answer
+        - citations
+        - retrievedChunks
+        - retrievalMode
+        - strategy
+        - queryTimeMs
+        - contextWords
+        - refused
+        - model
+    RagEvaluationQuestion:
+      type: object
+      properties:
+        id:
+          type: string
+        queryType:
+          type: string
+          enum: [keyword, semantic, synthesis]
+        question:
+          type: string
+        groundTruth:
+          type: array
+          items:
+            $ref: "#/components/schemas/RagGroundTruth"
+      required: [id, queryType, question, groundTruth]
+    RagGroundTruth:
+      type: object
+      properties:
+        source:
+          type: string
+        documentTitle:
+          type: string
+        course:
+          type: string
+        page:
+          type: integer
+        section:
+          type: string
+      required: [source, documentTitle, course, page, section]
+    RagEvaluationResult:
+      type: object
+      properties:
+        strategy:
+          type: string
+          enum: [fixed, recursive]
+        retrievalMode:
+          type: string
+          enum: [hybrid, semantic]
+        precisionAt3:
+          type: number
+        recallAt3:
+          type: number
+        hitAt3:
+          type: number
+        mrr:
+          type: number
+        ndcgAt3:
+          type: number
+        averageQueryTimeMs:
+          type: number
+      required:
+        - strategy
+        - retrievalMode
+        - precisionAt3
+        - recallAt3
+        - hitAt3
+        - mrr
+        - ndcgAt3
+        - averageQueryTimeMs
+    RagEvaluationResponse:
+      type: object
+      properties:
+        questions:
+          type: array
+          items:
+            $ref: "#/components/schemas/RagEvaluationQuestion"
+        results:
+          type: array
+          items:
+            $ref: "#/components/schemas/RagEvaluationResult"
+        notes:
+          type: array
+          items:
+            type: string
+      required: [questions, results, notes]
+

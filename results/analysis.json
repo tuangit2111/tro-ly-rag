@@ -1,0 +1,139 @@
+{
+  "hybrid_vs_single": [
+    {
+      "strategy": "fixed",
+      "versus": "bm25",
+      "hybrid_better": 6,
+      "hybrid_worse": 5,
+      "tie": 4
+    },
+    {
+      "strategy": "fixed",
+      "versus": "semantic",
+      "hybrid_better": 6,
+      "hybrid_worse": 1,
+      "tie": 8
+    },
+    {
+      "strategy": "recursive",
+      "versus": "bm25",
+      "hybrid_better": 5,
+      "hybrid_worse": 2,
+      "tie": 8
+    },
+    {
+      "strategy": "recursive",
+      "versus": "semantic",
+      "hybrid_better": 7,
+      "hybrid_worse": 1,
+      "tie": 7
+    }
+  ],
+  "failures_recursive_hybrid": [
+    {
+      "id": "syn-04",
+      "query_type": "synthesis",
+      "question": "So sánh K-nearest neighbor và K-means về mục tiêu, cách dùng nhãn và kết quả tạo ra.",
+      "ground_truth": "Machine_Learning_co_ban_1796024393188.pdf — trang 118 — Chương 9. K lân cận | Machine_Learning_co_ban_1796024393188.pdf — trang 128 — Chương 10. Phân cụm K-means | Machine_Learning_co_ban_1796024393188.pdf — trang 129 — 10.2. Phân tích toán học",
+      "top3_pages": "Machine_Learning_co_ban_1796024393188.pdf tr.415; Machine_Learning_co_ban_1796024393188.pdf tr.142; Machine_Learning_co_ban_1796024393188.pdf tr.141",
+      "gold_rank_in_top8": 8,
+      "bm25_hit": 0.0,
+      "semantic_hit": 0.0
+    }
+  ],
+  "chunking_differences": [
+    {
+      "id": "kw-03",
+      "question": "Machine Learning phân nhóm thuật toán thành những nhóm nào?",
+      "different_pages": 4,
+      "fixed_hit": 1.0,
+      "recursive_hit": 1.0,
+      "fixed_top3": "Machine_Learning_co_ban_1796024393188.pdf tr.84; Machine_Learning_co_ban_1796024393188.pdf tr.128; Machine_Learning_co_ban_1796024393188.pdf tr.233",
+      "recursive_top3": "Machine_Learning_co_ban_1796024393188.pdf tr.84; Machine_Learning_co_ban_1796024393188.pdf tr.85; Machine_Learning_co_ban_1796024393188.pdf tr.235"
+    },
+    {
+      "id": "sem-03",
+      "question": "Thuật toán nào gán nhãn cho điểm mới dựa trên các điểm đã biết ở gần nó nhất?",
+      "different_pages": 4,
+      "fixed_hit": 1.0,
+      "recursive_hit": 1.0,
+      "fixed_top3": "Machine_Learning_co_ban_1796024393188.pdf tr.132; Machine_Learning_co_ban_1796024393188.pdf tr.197; Machine_Learning_co_ban_1796024393188.pdf tr.118",
+      "recursive_top3": "Machine_Learning_co_ban_1796024393188.pdf tr.118; Machine_Learning_co_ban_1796024393188.pdf tr.175; Machine_Learning_co_ban_1796024393188.pdf tr.142"
+    },
+    {
+      "id": "syn-04",
+      "question": "So sánh K-nearest neighbor và K-means về mục tiêu, cách dùng nhãn và kết quả tạo ra.",
+      "different_pages": 4,
+      "fixed_hit": 0.0,
+      "recursive_hit": 0.0,
+      "fixed_top3": "Machine_Learning_co_ban_1796024393188.pdf tr.415; Machine_Learning_co_ban_1796024393188.pdf tr.126; Machine_Learning_co_ban_1796024393188.pdf tr.124",
+      "recursive_top3": "Machine_Learning_co_ban_1796024393188.pdf tr.415; Machine_Learning_co_ban_1796024393188.pdf tr.142; Machine_Learning_co_ban_1796024393188.pdf tr.141"
+    },
+    {
+      "id": "kw-02",
+      "question": "Những bài toán cơ bản nào thường được giải quyết bằng machine learning?",
+      "different_pages": 2,
+      "fixed_hit": 1.0,
+      "recursive_hit": 1.0,
+      "fixed_top3": "Machine_Learning_co_ban_1796024393188.pdf tr.82; Machine_Learning_co_ban_1796024393188.pdf tr.303; Machine_Learning_co_ban_1796024393188.pdf tr.159",
+      "recursive_top3": "Machine_Learning_co_ban_1796024393188.pdf tr.82; Machine_Learning_co_ban_1796024393188.pdf tr.17; Machine_Learning_co_ban_1796024393188.pdf tr.303"
+    },
+    {
+      "id": "sem-01",
+      "question": "Một mô hình khớp rất tốt với dữ liệu đã học nhưng dự đoán kém trên dữ liệu mới đang gặp vấn đề gì?",
+      "different_pages": 2,
+      "fixed_hit": 1.0,
+      "recursive_hit": 1.0,
+      "fixed_top3": "Machine_Learning_co_ban_1796024393188.pdf tr.81; Machine_Learning_co_ban_1796024393188.pdf tr.108; AI_for_everyone_1796024393188.pdf tr.26",
+      "recursive_top3": "Machine_Learning_co_ban_1796024393188.pdf tr.108; Machine_Learning_co_ban_1796024393188.pdf tr.112; AI_for_everyone_1796024393188.pdf tr.26"
+    }
+  ],
+  "rrf_example": {
+    "id": "kw-01",
+    "question": "Machine Learning cơ bản mô tả nhiệm vụ, kinh nghiệm và phép đánh giá như thế nào?",
+    "ground_truth": "Machine_Learning_co_ban_1796024393188.pdf — trang 80 — 5.1. Nhiệm vụ, kinh nghiệm, phép đánh giá",
+    "rrf_k": 60,
+    "candidates": [
+      {
+        "page": "Machine_Learning_co_ban_1796024393188.pdf tr.80",
+        "section": "5.1. Nhiệm vụ, kinh nghiệm, phép đánh giá",
+        "bm25_rank": 1,
+        "semantic_rank": 7,
+        "rrf_score": 0.03132,
+        "is_gold": true
+      },
+      {
+        "page": "Machine_Learning_co_ban_1796024393188.pdf tr.81",
+        "section": "5.2. Dữliệu",
+        "bm25_rank": null,
+        "semantic_rank": 1,
+        "rrf_score": 0.01639,
+        "is_gold": false
+      },
+      {
+        "page": "Machine_Learning_co_ban_1796024393188.pdf tr.6",
+        "section": "7.3 Ví dụtrên Python . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 103",
+        "bm25_rank": 2,
+        "semantic_rank": null,
+        "rrf_score": 0.01613,
+        "is_gold": false
+      },
+      {
+        "page": "Machine_Learning_co_ban_1796024393188.pdf tr.82",
+        "section": "5.3.2. Hồi quy",
+        "bm25_rank": 3,
+        "semantic_rank": null,
+        "rrf_score": 0.01587,
+        "is_gold": false
+      },
+      {
+        "page": "Machine_Learning_co_ban_1796024393188.pdf tr.86",
+        "section": "5.5. Hàm mất mát và tham sốmô hình",
+        "bm25_rank": null,
+        "semantic_rank": 3,
+        "rrf_score": 0.01587,
+        "is_gold": false
+      }
+    ]
+  }
+}
